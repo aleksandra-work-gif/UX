@@ -1,0 +1,630 @@
+
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #fff;
+  }
+
+/*Colour*/
+a.text-behind-line {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none; /* убираем стандартное подчёркивание */
+}
+
+a.text-behind-line::after {
+  content: '';
+  position: absolute;
+  left: -0.2em;          /* немного выходит за текст слева */
+  right: -0.2em;         /* и справа */
+  top: 50%;              /* перекрывает нижнюю половину текста */
+  height: 0.6em;         /* высота линии */
+  background-color: #dde0fd; /* цвет линии */
+  z-index: -1;            /* линия за текстом */
+  transform: scaleX(1);   /* полностью растянута сразу */
+  transform-origin: left center;
+}
+
+/* Sections */
+section {
+  margin: 2rem 0;
+  padding: 0;
+}
+
+section h2 {
+  margin-bottom: 1.5rem;
+}
+
+section p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+section ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #f2f2f2;
+  }
+
+  header .logo {
+    font-weight: normal;
+    font-size: 1rem;
+  }
+
+  header nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+  }
+
+  header nav a:hover {
+    text-decoration: underline;
+  }
+
+
+/* Hero */
+.hero {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  justify-content: center; /* центр по вертикали */
+  align-items: center;     /* центр по горизонтали */
+  text-align: center;
+  background: #333;
+  height: 200px; /* задай нужную высоту фону */
+  padding: 0 0.5rem; /* можно убрать лишний отступ сверху/снизу */
+}
+
+.hero h1 {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.hero-text {
+  font-size: 20px;
+  color: #ffffff;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+
+  /* Container */
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  /* Section Headings */
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  /* Overview Table */
+  .overview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+
+  .overview th,
+  .overview td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f2f2f2;
+  }
+
+  .overview th {
+    background: #e5e7ff;
+    width: 170px;
+  }
+
+/* Flex-контейнер для двух картинок */
+.image-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.image-column {
+  flex: 1 1 48%;
+}
+
+.image-column img {
+  width: 100%;                    /* ширина колонки */
+  height: auto;                   /* высота подстраивается автоматически */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 1px solid #f2f2f2;         /* добавляем обводку */
+  cursor: pointer;                 /* курсор при наведении */
+  display: block;
+  transition: transform 0.3s;      /* плавное увеличение */
+}
+
+.image-column img:hover {
+  transform: scale(1.05);         /* лёгкое увеличение при наведении */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .image-column {
+    flex: 1 1 100%;                /* на мобилках по одной картинке в ряд */
+  }
+}
+
+
+
+/* Goals Section */
+
+.goals-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+  text-align: justify;
+}
+
+.goals-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;
+  border: 1px solid #f2f2f2; 
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.goals-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/* Сравнительная часть (серый фон) */
+.analysis-comparison {
+  background-color: #f2f2f2;
+  padding: 1rem 1rem;
+  margin-top: 2rem;
+}
+
+.analysis-container {
+  display: flex;
+    flex-wrap: wrap;
+    gap: 6rem;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+.analysis-column {
+  flex: 1 1 300px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+.analysis-column h3 {
+  margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: #333;
+  }
+
+/* Карточки */
+.analysis-card {
+
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+  text-align: justify;
+
+}
+
+/* Списки */
+.analysis-list {
+  margin-top: 1rem;
+}
+
+.analysis-list strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.analysis-list ul {
+  padding-left: 1.2rem;
+  margin: 0.3rem 0;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* PDF Button */
+
+.pdf-link {
+display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: #444;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  align-self: flex-start;
+}
+
+.pdf-link:hover {
+  background: #222;
+}
+
+  /* Insights */
+  .section-title {
+    text-align: left;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #333;
+  }
+
+  
+
+  .insights-container {
+    padding: 1rem 1rem;
+    margin-top: 2rem;
+    background-color: #f2f2f2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6rem;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .insights-column {
+    flex: 1 1 300px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .insights-column h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: #333;
+  }
+
+  .insight-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    flex: 1;
+    text-align: justify;
+  }
+
+  .insight-card strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #333;
+
+  }
+
+
+/* Pain Points Section */
+.pain-points-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+}
+
+.pain-points-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;
+  border: 1px solid #f2f2f2; 
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-align: justify;
+}
+
+.pain-points-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333; /* красный номер */
+}
+
+
+/* Wireframes Section */
+.wireframes-container {
+  display: flex;
+  align-items: flex-start; /* картинки на уровне текста */
+  gap: 3rem; /* расстояние между текстом и картинками */
+  margin-top: 1rem; /* отступ от заголовка */
+}
+
+/* Текст слева */
+.wireframe-text {
+  flex: 1; /* занимает всё доступное место слева */
+  min-width: 0;
+}
+
+/* Картинки справа */
+.wireframe-images {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem; /* расстояние между картинками */
+  flex-shrink: 0;
+}
+
+.wireframe-images img {
+  width: 160px; /* размер картинок */
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+/* Мобильная версия */
+@media (max-width: 768px) {
+  .wireframes-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .wireframe-images {
+    justify-content: center;
+    max-width: 100%;
+  }
+}
+
+
+/* Flex-контейнер для текста и изображения */
+
+  .content-wrapper {
+    display: flex;
+    align-items: flex-start; /* выравниваем по верхнему краю */
+    gap: 30px;
+    margin-top: 10px;
+    flex-wrap: wrap; /* для мобильных */
+  }
+
+  .preview-img {
+    width: 600px;      /* размер картинки */
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+ .preview-img:hover {
+   transform: scale(1.05);
+  }
+
+  /* Текст справа занимает оставшееся место */
+  .text-wrapper {
+    flex: 1;           /* занимает весь оставшийся контейнер */
+    min-width: 250px;  /* не слишком сжимается на маленьких экранах */
+  }
+
+  .text-wrapper p {
+    margin-bottom: 1em; /* отступы между абзацами */
+  }
+
+
+/* Before & After Section */
+
+
+.before-after-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  margin-top: 10px;
+}
+
+.before-after-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  padding-left: 30px;
+  position: relative;
+}
+
+.before-after-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/* Comparison */
+.before-after .comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.before-after img {
+  max-width: 100%;
+  border: 1px solid #f2f2f2;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.before-after img:hover {
+  transform: scale(1.05);
+}
+
+.before-after .caption {
+  font-size: 0.8em;
+  color: #949494;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .before-after .comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Акцентный абзац */
+.results-container .highlight {
+  background-color: #f2f2f2;
+  padding: 10px 15px;
+  color: #333;
+  border-radius: 4px;
+}
+
+
+/* Learnings Section */
+.learnings-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+  text-align: justify;
+}
+
+.learnings-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;
+  border: 1px solid #f2f2f2; /* серая рамка */
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.learnings-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333; /* серый номер */
+}
+
+/* Back to Top */
+
+.back-to-top {
+  text-align: center;
+  margin: 30px 0;
+  font-family: Arial, sans-serif;
+}
+
+.back-to-top a {
+  color: #333;
+  text-decoration: none;
+  font-weight: regular;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    
+
+    .analysis {
+      flex-direction: column;
+    }
+
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    header nav {
+      margin-top: 0.5rem;
+    }
+
+    .wireframe-images {
+      flex-direction: column;
+    }
+  }
+
+  @media (min-width: 600px) {
+    .analysis .card {
+      flex: 1 1 calc(50% - 1rem);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .analysis .card {
+      flex: 1 1 calc(33.33% - 1rem);
+    }
+  }
+
+/* Header для мобильных */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  header nav {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap; /* чтобы ссылки переносились на новую строку */
+    gap: 0.5rem;     /* расстояние между ссылками */
+  }
+
+  header nav a {
+    margin-left: 0;  /* убираем левый отступ, теперь gap управляет расстоянием */
+  }
+}

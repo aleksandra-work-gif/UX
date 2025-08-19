@@ -1,0 +1,521 @@
+/* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #fff;
+  }
+
+/*Colour*/
+a.text-behind-line {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none; /* убираем стандартное подчёркивание */
+}
+
+a.text-behind-line::after {
+  content: '';
+  position: absolute;
+  left: -0.2em;          /* немного выходит за текст слева */
+  right: -0.2em;         /* и справа */
+  top: 50%;              /* перекрывает нижнюю половину текста */
+  height: 0.6em;         /* высота линии */
+  background-color: #dde0fd; /* цвет линии */
+  z-index: -1;            /* линия за текстом */
+  transform: scaleX(1);   /* полностью растянута сразу */
+  transform-origin: left center;
+}
+
+/* Sections */
+section {
+  margin: 2rem 0;
+  padding: 0;
+}
+
+section h2 {
+  margin-bottom: 1.5rem;
+}
+
+section p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+section ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #f2f2f2;
+  }
+
+  header .logo {
+    font-weight: normal;
+    font-size: 1rem;
+  }
+
+  header nav a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+  }
+
+  header nav a:hover {
+    text-decoration: underline;
+  }
+
+
+/* Hero */
+.hero {
+  display: flex;
+  margin: 0;
+  flex-direction: column;
+  justify-content: center; /* центр по вертикали */
+  align-items: center;     /* центр по горизонтали */
+  text-align: center;
+  background: #333;
+  height: 200px; /* задай нужную высоту фону */
+  padding: 0 0.5rem; /* можно убрать лишний отступ сверху/снизу */
+}
+
+.hero h1 {
+  font-size: 2rem;
+  color: #fff;
+}
+
+.hero-text {
+  font-size: 20px;
+  color: #fff;
+  line-height: 1.5;
+  margin: 1rem 0;
+}
+
+
+  /* Container */
+  .container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  /* Section Headings */
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 600;
+  }
+
+  /* Overview Table */
+  .overview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+  }
+
+  .overview th,
+  .overview td {
+    text-align: left;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f2f2f2;
+  }
+
+  .overview th {
+    background: #e5e7ff;
+    width: 170px;
+  }
+
+/* Caption under table */
+.overview .caption {
+  text-align: left;
+  font-size: 0.8em;
+  color: #949494;
+  margin-top: 0.5rem; /* чуть выше или ниже по вкусу */
+  margin-bottom: 2rem; /* отступ до следующего контента */
+}
+
+/* Flex-контейнер для трёх картинок */
+.image-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.image-column {
+  flex: 1 1 32%; /* теперь три колонки с небольшим отступом */
+}
+
+.image-column img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 1px solid #f2f2f2;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.3s;
+}
+
+.image-column img:hover {
+  transform: scale(1.05);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .image-column {
+    flex: 1 1 100%; /* на мобилках по одной картинке */
+  }
+}
+
+/* Goals Section */
+
+.goals-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+}
+
+.goals-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;
+  border: 1px solid #f2f2f2; 
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-align: justify;
+}
+
+.goals-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/* Сравнительная часть (серый фон) */
+
+.analysis-comparison {
+  background-color: #f2f2f2;
+  padding: 1rem 1rem;
+  margin-top: 2rem;
+}
+
+.analysis-container {
+  display: flex;
+    flex-wrap: wrap;
+    gap: 6rem;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+.analysis-column {
+  flex: 1 1 300px;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+  }
+
+.analysis-column h3 {
+  margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: #333;
+  }
+
+/* Карточки */
+
+.analysis-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  flex: 1;
+  text-align: justify;
+}
+
+
+/* Списки */
+.analysis-list {
+  margin-top: 1rem;
+}
+
+.analysis-list strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #333;
+}
+
+.analysis-list ul {
+  padding-left: 1.2rem;
+  margin: 0.3rem 0;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Pain Points Section */
+.pain-points-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+}
+
+.pain-points-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;
+  border: 1px solid #f2f2f2; 
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-align: justify;
+}
+
+.pain-points-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333; /* красный номер */
+}
+/* PDF Button */
+
+.pdf-link {
+display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: #444;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  align-self: flex-start;
+}
+
+.pdf-link:hover {
+  background: #222;
+}
+
+/* Information Architecture Section and Usability */
+.content-layout {
+  display: flex;
+  align-items: center; /* центрируем картинку по высоте текста */
+  gap: 30px;
+  margin: 10px 0 15px 0; /* уменьшаем нижний отступ */
+}
+
+.text-block {
+  text-align: justify;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  padding: 0;
+  margin: 0;
+}
+
+.preview-img {
+  flex-shrink: 0;
+  width: 600px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .content-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px; /* расстояние между текстом и картинкой */
+  }
+
+  .preview-img {
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .text-block {
+    padding: 0px; /* немного отступа по бокам на мобильном */
+  }
+}
+
+/* Mockup */
+
+/* Контейнер для картинки и подписи */
+.image-wrapper {
+  float: right;               /* весь блок уходит вправо */
+  width: 350px;               /* ширина как у картинки */
+  max-width: 50%;             /* не больше половины контейнера */
+  margin: 0 0 20px 20px;      /* отступы */
+  text-align: center;         /* подпись по центру */
+}
+
+/* Картинка */
+.mockup-image {
+  width: 100%;                /* занимает всю ширину контейнера */
+  height: auto;               /* сохраняет пропорции */
+  border-radius: 4px;         /* скруглённые углы */
+}
+
+/* Подпись */
+.image-caption {
+  display: block;
+  font-size: 0.8em;
+  color: #949494;
+  margin-top: 6px;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .image-wrapper {
+    float: none;           /* блок не обтекается */
+    width: 100%;           /* на всю ширину */
+    max-width: none;
+    margin: 0 0 20px 0;    /* отступ снизу */
+  }
+
+  .mockup-image {
+    width: 100%;           /* картинка во всю ширину */
+    border-radius: 4px;
+  }
+}
+
+/* Next */
+.next-list {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+  font-family: Arial, sans-serif;
+}
+
+.next-list li {
+  counter-increment: item;
+  margin-bottom: 10px;
+  position: relative;
+  padding: 15px 20px;
+  padding-left: 35px;  /* место для цифры */
+  border: 1px solid #f2f2f2; 
+  border-radius: 10px;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  text-align: justify;
+}
+
+.next-list li::before {
+  content: "#" counter(item);
+  position: absolute;
+  left: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+
+/* Back to Top */
+
+.back-to-top {
+  text-align: center;
+  margin: 30px 0;
+  font-family: Arial, sans-serif;
+}
+
+.back-to-top a {
+  color: #333;
+  text-decoration: none;
+  font-weight: regular;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  /* Responsive */
+  @media (max-width: 768px) {
+
+
+    .analysis {
+      flex-direction: column;
+    }
+
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    header nav {
+      margin-top: 0.5rem;
+    }
+
+    .wireframe-images {
+      flex-direction: column;
+    }
+  }
+
+  @media (min-width: 600px) {
+    .analysis .card {
+      flex: 1 1 calc(50% - 1rem);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .analysis .card {
+      flex: 1 1 calc(33.33% - 1rem);
+    }
+  }
+
+/* Header для мобильных */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  header nav {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap; /* чтобы ссылки переносились на новую строку */
+    gap: 0.5rem;     /* расстояние между ссылками */
+  }
+
+  header nav a {
+    margin-left: 0;  /* убираем левый отступ, теперь gap управляет расстоянием */
+  }
+}
+  
